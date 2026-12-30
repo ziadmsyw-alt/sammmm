@@ -146,6 +146,59 @@ figure{border-radius:1.2rem;box-shadow:0 0 50px #a78bfa,0 0 90px #89cff066}
 #photo img{aspect-ratio:auto;object-fit:contain;max-height:58vh}
 #manName{width:100%;font:800 1.1rem Nunito,sans-serif;text-align:center;padding:.7rem;border-radius:3rem;border:3px solid #89cff0;background:#fbf9ff;color:#2a1663}
 #sunNote{font-weight:800;font-size:1.2rem}
+#fav figure img{aspect-ratio:1}
+#road{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:1.2rem;border:4px solid #dff3ff;background:linear-gradient(#0c0a2a,#3b2b73 70%,#1d1a2e 70%)}
+#road i{position:absolute;left:0;right:0;bottom:13%;border-top:6px dashed #fff8}#road.go i{animation:lane .4s linear infinite}@keyframes lane{from{transform:translateX(0)}to{transform:translateX(-2rem)}}#road i{right:-3rem}
+.trees{position:absolute;bottom:28%;left:0;white-space:nowrap;font-size:2.4rem;opacity:.7}#road.go .trees{animation:trees 2.2s linear}@keyframes trees{from{transform:translateX(40%)}to{transform:translateX(-60%)}}
+#car{position:absolute;bottom:11%;left:18%;font-size:4rem;line-height:1;transform:scaleX(-1)}#road.go #car{animation:bump .25s infinite alternate}@keyframes bump{to{transform:scaleX(-1) translateY(-4px)}}
+.stop{position:absolute;right:8%;bottom:28%;font-size:5.5rem;line-height:1;z-index:1;animation:in .8s ease}
+#finalShot{width:100%;display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:1.2rem}
+#castBox{width:100%;aspect-ratio:4/3;border-radius:1rem;border:5px solid #fff;overflow:hidden}#castBox img{width:100%;height:100%;object-fit:contain;background:#000}
+#meBox{width:8rem;margin-top:-3rem;padding:.4rem;transform:rotate(-4deg);position:relative;z-index:1;color:#2a1663}#meBox .ph,#meBox img{width:100%;aspect-ratio:1;object-fit:cover}
+#askBox{width:100%;display:flex;flex-direction:column;align-items:center;gap:.5rem;font-weight:800}
+#askText{width:100%;font:800 1.2rem Nunito,sans-serif;text-align:center;padding:.8rem;border-radius:3rem;border:3px solid #89cff0;background:#fbf9ff;color:#2a1663}
+#whyText{line-height:1.7}
+#busView{width:100%;display:flex;flex-direction:column;align-items:center;gap:.8rem}
+.ticket{width:100%;border-radius:.8rem;box-shadow:0 0 45px #e9b872aa;animation:in 1.6s ease both}
+.shot{width:100%;aspect-ratio:4/5;max-height:58vh;overflow:hidden;border-radius:1.2rem;border:3px solid #ffffff55;box-shadow:0 20px 50px #000a;animation:in 1s ease both}
+.shot img{width:100%;height:100%;object-fit:cover;animation:pan 9s ease-in-out infinite alternate}@keyframes pan{from{object-position:0 50%}to{object-position:100% 50%}}
+.hint{font-weight:800;font-size:1.15rem}
+#rail{position:relative;width:100%;height:11rem;overflow:hidden}#rail span{position:absolute;bottom:2rem;font-size:3.5rem;white-space:nowrap;animation:go 3.8s linear both}@keyframes go{from{left:100%}to{left:-130%}}#rail i{position:absolute;left:0;right:0;bottom:1.6rem;border-top:6px double #fff8}
+#fw{position:relative;width:calc(100% + 1.8rem);aspect-ratio:1672/941;overflow:hidden;border-radius:1.2rem;background:#121a2e}
+#fw img,#fw canvas{position:absolute;inset:0;width:100%;height:100%}#fw img{object-fit:contain}
+#fw span{position:absolute;inset:0;background:linear-gradient(#141b30 0 52%,#141b3000 66%);transition:opacity 2.5s}#fw.done span{opacity:0}#fw canvas{transition:opacity 2.5s}#fw.done canvas{opacity:0}
+#pact{position:relative;width:100%;max-width:22rem;border-radius:.8rem;overflow:hidden;box-shadow:0 0 45px #a3112acc;animation:pactin 1.4s ease both}#pact img{display:block;width:100%}
+@keyframes pactin{from{opacity:0;transform:scale(.6) rotate(-6deg);filter:brightness(0)}}
+#pact .ink{position:absolute;inset:0;clip-path:inset(0 44% 0 0);animation:write 3.2s 1.8s cubic-bezier(.4,.1,.6,1) forwards}@keyframes write{to{clip-path:inset(0 0 0 0)}}
+body[data-st="sea"]{background:linear-gradient(#0b1a3a,#050b1c) fixed!important}
+body[data-st="demon"]{background:radial-gradient(circle at 50% 20%,#4a0612,#070203 75%) fixed!important}
+body[data-st] .night{transition:opacity 1s}body[data-st="sea"] .night,body[data-st="demon"] .night{opacity:0}
+.full{width:calc(100% + 1.8rem);max-width:none;height:auto;border-radius:.8rem;box-shadow:0 20px 50px #000a;cursor:zoom-in;animation:in 1s ease both}
+body[data-st="kim"]{background:radial-gradient(circle at 70% 15%,#f2b6a0 0,#c98276 30%,#8a5049 62%,#4a2a24 100%) fixed!important}body[data-st="night"]{background:#03030a fixed!important}
+body[data-st="kim"] .night,body[data-st="night"] .night{opacity:0}
+#lids{position:fixed;inset:0;z-index:6;pointer-events:none}#lids i{position:absolute;left:-20%;right:-20%;height:60%;background:#000;animation:lid 3.6s ease-in-out forwards}
+#lids i:first-child{top:-5%;border-radius:0 0 50% 50%}#lids i:last-child{bottom:-5%;border-radius:50% 50% 0 0;--d:1}
+@keyframes lid{0%{transform:none}30%{transform:translateY(calc((1 - 2*var(--d,0))*-45%))}45%{transform:translateY(calc((1 - 2*var(--d,0))*-10%))}100%{transform:translateY(calc((1 - 2*var(--d,0))*-115%))}}
+#beach,#finder{position:relative;height:60vh;max-width:100%;aspect-ratio:941/1672;overflow:hidden;border-radius:1.2rem;border:3px solid #ffffff55;box-shadow:0 20px 50px #000a}
+#beach img,#finder img{display:block;width:100%;height:100%;object-fit:contain;transform-origin:50% 36%;pointer-events:none}
+#beach span{position:absolute;inset:0;pointer-events:none;opacity:var(--rush,0);transition:opacity .4s;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);-webkit-mask:radial-gradient(ellipse at 50% 40%,#0000 35%,#000 80%);mask:radial-gradient(ellipse at 50% 40%,#0000 35%,#000 80%)}
+#runBtn{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#finder{touch-action:none;cursor:grab}#frame{position:absolute;left:4%;right:4%;top:28%;aspect-ratio:4/5;border:2px solid #fff;box-shadow:0 0 0 100vmax #0007}#frame b{position:absolute;inset:40% 40%;border:2px solid #fff8;border-radius:50%}
+#flash{position:fixed;inset:0;z-index:12;background:#fff;pointer-events:none;animation:flash .9s forwards}@keyframes flash{to{opacity:0}}
+#album{width:100%;display:flex;flex-direction:column;align-items:center}
+#polaroid{width:78%;padding:.7rem .7rem .2rem;transform:rotate(-4deg);align-self:flex-start;animation:drop 1.2s ease both}
+#polaroid div{background:#fff}#polaroid img.full{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:0;box-shadow:none;animation:develop 5s ease-out both}
+@keyframes develop{from{opacity:0;filter:blur(8px) brightness(2.2) saturate(0)}}
+#polaroid figcaption{font:400 2.6rem/1.5 "Great Vibes",cursive}
+#note{width:88%;align-self:flex-end;margin-top:-1rem;position:relative;z-index:1;background:#fdf3d6;color:#3a2410;font:400 1.15rem/2 Amiri,serif;padding:1rem;border-radius:.4rem;transform:rotate(2deg);box-shadow:0 12px 30px #000a;animation:in 1.5s 3s ease both}
+#skipTrip{background:none;border:0;color:var(--ink);opacity:.75;font:800 .95rem Nunito,sans-serif;text-decoration:underline;cursor:pointer;padding:.5rem}
+@media(prefers-reduced-motion:reduce){#lids{display:none}}
+.moon{top:2.4rem;right:5%;width:2.6rem;height:2.6rem;opacity:.5}
+#fav figure img{aspect-ratio:1;object-fit:contain;height:auto}
+.full.tall{width:auto;max-width:100%;max-height:62vh}
+body[data-st="dead"]{background:radial-gradient(circle at 60% 10%,#3a2026,#0b0a10 70%) fixed!important}body[data-st="dead"] .night{opacity:0}
+img#pass1{padding:0;border:0;background:none;display:block}
+#view svg.map{display:block;width:calc(100% + 1.8rem);margin-left:-.9rem;background:#000;border:0;border-radius:.8rem;box-shadow:0 20px 50px #000a}
 #env{background:none;border:0;color:var(--ink);font:800 1.1rem Nunito,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center}
 #env span{font-size:9rem;line-height:1.2;filter:drop-shadow(0 0 30px #89cff0);animation:bob 1.6s ease-in-out infinite alternate}
 @keyframes bob{to{transform:translateY(-1rem) rotate(-6deg)}}
@@ -171,17 +224,19 @@ figure img{cursor:zoom-in}
 <button class="btn" id="music" hidden aria-label="Turn music on or off">🔊</button>
 <div id="gate" hidden><div class="big" id="lock">🔒</div><h2>Enter your password</h2><div class="field"><input id="pass" type="password" autocomplete="off" autocapitalize="off" placeholder="Password" aria-label="Password"><button id="eye" type="button" aria-label="Show password">👁️</button></div><button class="btn" id="unlock">Unlock</button><p id="wrong" role="alert"></p><button class="btn" id="hintBtn" hidden>Do you need a hint?</button><p id="hint" aria-live="polite"></p></div>
 <div id="resume" class="over" hidden><h2>Welcome back, Sam</h2><button class="btn" id="goOn">Continue where you left off</button><button class="btn" id="fresh">Start over</button></div>
-<div id="card" class="over" hidden><div id="photo2"><div id="myTree"></div><div id="myMan"></div></div><p id="manTag" dir="auto"></p><h2>Merry Christmas, Sam 💜</h2><p>Your tree, your snowman, your Christmas. Take a screenshot 📸</p><button class="btn" id="cardClose">Close</button></div>
+<div id="card" class="over" hidden><div id="photo2"><div id="myTree"></div><div id="myMan"></div></div><p id="manTag" dir="auto"></p><h2>Merry Christmas, Sam</h2><p>Your tree, your snowman, your Christmas. Take a screenshot 📸</p><button class="btn" id="cardClose">Close</button></div>
 <main>
 <section class="scene" id="welcome"><div class="big">🎄</div><h2>Merry Christmas</h2><div class="fancy"><span aria-hidden="true">✨</span><h1 id="name"></h1><span aria-hidden="true">✨</span></div><p>Someone made something just for you. Turn your sound on.</p><button class="btn" data-go="ask">Continue</button></section>
 <section class="scene" id="ask" hidden><div class="big">🎅</div><h2>Do you want to see your present?</h2><div class="row"><button class="btn" id="sure">Sure</button><button class="btn" id="no">No</button></div></section>
 <section class="scene" id="intro" hidden><div class="big" id="introIcon"></div><h2 id="introText"></h2><button class="btn" id="toThings">Next</button></section>
+<section class="scene" id="busan" hidden><h2 id="busTitle"></h2><div id="busView"></div><div class="row" id="busBtns"></div><button id="skipTrip" type="button">Skip the train ride ⏭</button></section>
 <section class="scene" id="trip" hidden><h2 id="tripTitle">Where do you want to spend Christmas?</h2>
-<div id="pass1"><small>BOARDING PASS · CHRISTMAS AIRLINES</small><b>Sam</b><span>Seat 25A · Gate ❄️ · One way to magic</span></div>
+<img id="pass1" class="full" src="boarding.jpg" alt="Boarding pass for Sam from Cairo to France or England">
 <div id="view" hidden></div>
-<div class="row" id="cities"><button class="btn" data-city="London">London 🇬🇧</button><button class="btn" data-city="France">France 🇫🇷</button></div>
+<div class="row" id="cities"><button class="btn" data-city="London">England 🇬🇧</button><button class="btn" data-city="France">France 🇫🇷</button></div>
 <button class="btn" id="tripNext" data-go="next" hidden>Next</button></section>
 <section class="scene" id="reminds" hidden><h2>How I see you</h2><figure id="thing" aria-live="polite"></figure><button class="btn" id="play" hidden></button><button class="btn" id="why">Do you want to know why?</button><p id="whyText" aria-live="polite" hidden></p><button class="btn" id="toMemories">Next</button></section>
+<section class="scene" id="fav" hidden><h2>Your favorite song</h2><figure><img src="fav.jpg" alt="Your favorite song"></figure><button class="btn" id="favPlay">⏸ Pause</button><button class="btn" id="favNext" data-go="next">Next</button></section>
 <section class="scene" id="memories" hidden><h2>Our memories</h2><figure id="photo" aria-live="polite"></figure><button class="btn" id="next">Next</button></section>
 <section class="scene" id="break" hidden><h2>Let’s take a break and eat your favorite food</h2><button id="bite" aria-label="Take a bite">🍕</button><p id="yum" aria-live="polite">Tap to take a bite</p><button class="btn" id="breakNext" data-go="next">Next</button></section>
 <section class="scene" id="show" hidden><h2>A very special guest</h2><div id="stage"><div id="cat" role="img" aria-label="A dancing cat">🐈</div><div class="curtain l"></div><div class="curtain r"></div></div><button class="btn" data-go="words">Next</button></section>
@@ -190,21 +245,23 @@ figure img{cursor:zoom-in}
 <section class="scene" id="sunrise" hidden><h2 id="sunTitle">Your favorite moment</h2><div id="horizon"><i id="sun"></i><img id="sunPic" alt="Sunrise" hidden><b></b></div><p id="sunNote" hidden>btw, I took those pictures just for you</p><button class="btn" id="sunGo">Watch the sunrise</button><button class="btn" id="sunNext" hidden>Next</button></section>
 <section class="scene" id="wish" hidden><h2 id="wishTitle">Make a Christmas wish</h2><div class="big" id="lantern">🏮</div><input id="wishText" maxlength="120" dir="auto" placeholder="I wish…" aria-label="Your wish"><button class="btn" id="release">Send it to the sky</button><button class="btn" id="wishNext" data-go="next" hidden>Next</button></section>
 <section class="scene" id="guest" hidden><h2 id="callTitle">Incoming Christmas call…</h2><div id="caller">?</div><div id="chat" aria-live="polite"></div><div class="row" id="callBtns"><button class="btn" id="answer">📞 Answer</button><button class="btn" id="decline">Decline</button></div><button class="btn" id="guestNext" data-go="next" hidden>Next</button></section>
-<section class="scene" id="words" hidden><h2>A letter for you</h2><button id="env" aria-label="Open the letter"><span>💌</span>Break the seal</button><div id="letter" dir="auto" hidden></div><button class="btn" data-go="present" id="toGift" hidden>Open your present</button></section>
-<section class="scene" id="present" hidden><h2 id="giftTitle">Tap the box</h2><button id="gift" aria-label="Open the present">🎁</button><figure id="prize" hidden></figure><button class="btn" id="keepsake" hidden>Our Christmas picture 📸</button><button class="btn" id="replay" hidden>Watch again</button></section>
+<section class="scene" id="town" hidden><h2 id="townTitle">The road into town</h2><div id="road"><span class="stop" id="stop"></span><span class="trees">🌲 🌲🌲 🌲 🌲🌲 🌲 🌲 🌲🌲</span><span id="car">🚗</span><i></i></div><div id="finalShot" hidden><div class="ph" id="castBox">📷</div><figure id="meBox"><div class="ph" id="meArt">🖍️</div><figcaption>Sam</figcaption></figure><p>Merry Christmas from everyone in town!</p></div><button class="btn" id="drive">Start the car</button><button class="btn" id="townNext" data-go="next" hidden>Next</button></section>
+<section class="scene" id="words" hidden><h2>A letter for you</h2><button id="env" aria-label="Open the letter"><span>✉️</span>Break the seal</button><div id="letter" dir="auto" hidden></div><button class="btn" data-go="present" id="toGift" hidden>Open your present</button></section>
+<section class="scene" id="present" hidden><h2 id="giftTitle">Tap the box</h2><button id="gift" aria-label="Open the present">🎁</button><figure id="prize" hidden></figure><div id="askBox" hidden><p>Ask Ziad for anything and he will do it</p><input id="askText" dir="auto" maxlength="150" placeholder="(CAT BOY?)" aria-label="Your wish for Ziad"><small>Write it, take a screenshot and send it to Ziad</small></div><button class="btn" id="keepsake" hidden>Our Christmas picture 📸</button><button class="btn" id="replay" hidden>Watch again</button></section>
 </main>
 <script>
 // Edit only this part
 const DATA={
 name:"Sam",
-photos:[{src:"",text:"Your beautiful sense of humor 😊😊"},{src:"",text:"Actually, I have no comment for this photo"}],
-letter:"Dear you,\n\nThis is where your long letter goes.\n\nMerry Christmas!",
+photos:[{src:"memory1.jpg",text:"Your beautiful sense of humor 😊😊"},{src:"memory2.jpg",text:"Actually, I have no comment for this photo"}],
+letter:"HIIIIIIIII, I hope you liked that long trip.\n\nSorry, I know it took you a while to get here, but I tried as much as I could to make this site just yours, not anyone else's.\n\nI want you to open it one day when you feel sad, so you can feel comfortable. I'm sorry for that sad day too. I put everything you love here to bring you joy and happiness, because you deserve it.\n\nLet me tell you: I made the site baby blue because I know you love it. I thought a lot about a good way to add Suzuya, and I added your favorite food too (sorry it's not real).\n\nI also know you really love Christmas, so I wanted to give you a tree and a snowman, just for you, with lots of little details.\n\nNow I'm going to watch the series and movies you like, not just put their names here. I pay attention to every little detail, so I have to see all your interests. I finished 2 out of 5 today, 28/12, and I hope to finish the rest before the 31st.\n\nNow let's talk seriously. I didn't do all this because I was free. I did it just for you. You are a very special person to me, and I want you to be happy, nothing more and nothing less. That's why I did all of this. You really deserve it, and I really hope you liked it and that it made you happy.\n\nالمهم المهم، هكمل عربي أنا. ويرد أوي أوي أوي أوي أوي أوي أوي أوي حقيقي يعني، بس تمام. المهم إني معرفش السنة دي كانت حلوة معاكي ولا لأ، بس بتمنى بجد إن 2027 تكون سنة سعيدة عليكي، وتحققي فيها كل أحلامك، ومتشوفيش ولا يوم وحش في حياتك، وتكون أسعد سنة في حياتك، وأشوفك أحسن إنسانة في الدنيا يارب.\n\nI also hope this will make you remember me kindly if I no longer exist in this world.\n\nبس كدااا، مش عارف أقول إيه تاني، وخايف التعبير يخوني.\n\nThank you for being my friend, or whatever you consider me. Thank you.\n\nBy the way, if you got this far, the letter was supposed to end at \"thank you\", but I added a little more.\n\nThis site was finished on the 31st, and by then I had watched parts of all your favorite series and movies.\n\nI didn't watch them for the site, or even to put them in it. I watched them only because they're your favorites and you love them. It was nothing more than that.",
 gift:{src:"",text:"Merry Christmas! This one is for you 🎁"},
 cat:"cat.webp",
+cast:"",myDrawing:"", // the last picture of the drive
 guest:"guest.jpg", // the photo of her favorite character
-london:"",france:"",sunrise:[], // her photos
-food:"", // photo of the favorite food
-things:[{"src": "", "text": "If you were an animal 🐾", "why": "Because… (your words go here)"}, {"src": "", "text": "If you were a flower 🌸", "why": "Because… (your words go here)"}, {"src": "", "text": "If you were a character ✨", "why": "Because… (your words go here)"}, {"src": "", "text": "If you were a food 🍰", "why": "Because… (your words go here)"}, {"src": "", "text": "If you were a song 🎵", "why": "Because… (your words go here)", "song": "song.mp3"}, {"src": "", "text": "How I see your soul 🤍", "why": "Because… (your words go here)"}]
+london:"london.jpg",france:"france.jpg",sunrise:["sunrise1.jpg","sunrise2.jpg"], // her photos
+food:"food.jpg", // photo of the favorite food
+things:[{"src": "animal.jpg", "text": "If you were an animal 🐾", "why": "Idk, you always look like a cat to me. When I saw this cat, I felt it looks like you: the same eyes and the same vibe, and it's beautiful and cute like you. It's white, and you feel white to me too. I added the bow myself, because it was the one thing the cat needed to be you."}, {"src": "flower.jpg", "text": "If you were a flower 🌸", "why": "This is my favorite flower, the purple lily. It looks so much like you, and it's beautiful like you. Its name also reminds me a little of your cat, but that's not why I chose it. It comes in many colors, but I know purple is one of your favorites."}, {"src": "character.jpg", "text": "If you were a character ✨", "why": "Hmm, actually idk. But Elsa can control snow, and her snow is beautiful. I see you just like that snow, and beautiful like Elsa too."}, {"src": "dessert.jpg", "text": "If you were a food 🍰", "why": "It's my favorite dessert. It's very simple, and that's the best thing about it, just like you. You don't need anything big to be special. Being simple is what makes you the best."}, {"src": "song.jpg", "text": "If you were a song 🎵", "why": "I still remember your first interview, and that you loved this song. I know it's not your favorite now, but since then, every time I hear it, I remember you. It became something that reminds me of you.", "song": "song.mp3"}, {"src": "soul.jpg", "text": "How I see your soul", "why": "I couldn't find any picture that shows how I see your soul, so I went and made one myself. I really feel like you're an angel. I'm not just being nice, this is how I really see you."}]
 };
 const SAM=true;
 const $=id=>document.getElementById(id);
@@ -274,7 +331,7 @@ wish:[190,"triangle","D4:2 G4:2 G4 A4 G4 F#4 E4:2 E4:2 E4:2 A4:2 A4 B4 A4 G4 F#4
 funny:[140,"square","C5 E5 C5 G4 r G4 A4 B4 C5 r C6 r G4 r F4 F#4 G4 r E5 D#5 E5 C5 r A4 G4 r C4 C5 r:3"],
 deck:[220,"triangle","G4:3 F4 E4:2 D4:2 C4:2 D4:2 E4:2 C4:2 D4 E4 F4 D4 E4:3 D4 C4:2 B3:2 C4:4 r:2"]
 };
-const SCENE_MUSIC={welcome:"xmas",ask:"xmas",intro:"xmas",reminds:"mem",memories:"mem",show:"cat",guest:"xmas",snowman:"xmas",sunrise:"mem",wish:"xmas",trip:"xmas",break:"xmas",tree:"xmas",words:"xmas",present:"xmas"};
+const SCENE_MUSIC={welcome:"xmas",ask:"xmas",intro:"xmas",reminds:"mem",memories:"mem",show:"cat",busan:"xmas",town:"xmas",fav:"mem",guest:"xmas",snowman:"xmas",sunrise:"mem",wish:"xmas",trip:"xmas",break:"xmas",tree:"xmas",words:"xmas",present:"xmas"};
 const STEPS={C:-9,"C#":-8,D:-7,"D#":-6,E:-5,F:-4,"F#":-3,G:-2,"G#":-1,A:0,"A#":1,B:2};
 const freq=n=>440*2**((STEPS[n.slice(0,-1)]+12*(n.slice(-1)-4))/12);
 let audio,timer,step=0,wait=0,wanted=false,track="xmas";
@@ -296,6 +353,7 @@ function tick(){
 }
 function play(on){
  clearInterval(timer);timer=null;
+ if(cover||quiet)on=false; // her song plays alone
  if(on&&track==="mem")song_mem.play().catch(()=>{});else song_mem.pause();
  if(on&&track==="xmas")song_xmas.play().catch(()=>{});else song_xmas.pause();
  if(on&&track==="cat")song_cat.play().catch(()=>{});else song_cat.pause();
@@ -311,8 +369,10 @@ $("music").onclick=()=>{wanted=!timer;play(wanted)};
 document.addEventListener("visibilitychange",()=>play(wanted&&!document.hidden));
 
 const INTROS={
+busan:["🎁","Before starting anything, I have a gift for you"],
 trip:["✈️","Pack your bag, we’re going on a trip"],
 reminds:["🕯️","First, let me show you how I see you"],
+fav:["🎧","Speaking of songs, how about we listen to your favorite one?"],
 memories:["📸","Next, let’s look at our memories"],
 break:["🍽️","Wait, you must be hungry by now"],
 show:["🐾","Now, a very special guest wants to say hi"],
@@ -320,7 +380,7 @@ snowman:["⛄","It’s snowing! Let’s build a snowman"],
 tree:["🎄","Now the big one: your very own Christmas tree"],
 sunrise:["🌅","Now, a quiet moment just for you"],
 guest:["📱","Wait… someone else wants to say hi"],
-words:["💌","Then, there’s something I want to tell you"],
+words:["✉️","Then, there’s something I want to tell you"],
 present:["🎁","And finally, your present"]
 };
 const PARTS=Object.keys(INTROS);
@@ -332,14 +392,14 @@ PARTS.forEach(id=>{
 });
 $("dots").append(...PARTS.map(()=>document.createElement("i")));
 
-let cover=null,at=0,busy=false,typing,giftTimer,waitTimer,noes=0,started=false;
+let cover=null,quiet=false,at=0,busy=false,typing,giftTimer,waitTimer,noes=0,started=false;
 const styles=["flip","drop","zoom"];
 function hold(btn){btn.classList.add("wait");waitTimer=setTimeout(()=>btn.classList.remove("wait"),2000)}
 function finishLetter(){clearInterval(typing);$("letter").textContent=DATA.letter;$("toGift").hidden=false}
 function type(){
  const chars=Array.from(DATA.letter);let i=0;$("letter").textContent="";$("toGift").hidden=true;
  if(calm)return finishLetter();
- typing=setInterval(()=>{$("letter").textContent+=chars[i++]||"";if(i>=chars.length)finishLetter()},40);
+ typing=setInterval(()=>{$("letter").textContent+=chars[i++]||"";if(i>=chars.length)finishLetter()},28);
 }
 $("letter").onclick=finishLetter;
 function resetNo(){noes=0;$("sure").removeAttribute("style");$("no").removeAttribute("style");$("no").hidden=false}
@@ -361,11 +421,13 @@ function lights(){
   star=true;$("star").hidden=true;
   const t=document.createElementNS(NS,"path");t.setAttribute("d","M150 14l8 18 20 2-15 13 5 20-18-11-18 11 5-20-15-13 20-2z");t.setAttribute("fill","#ffd166");t.setAttribute("class","pop");$("deco").append(t);
   [[92,158,208,150],[70,212,232,205],[40,272,262,262]].forEach(([a,y,c,z])=>{for(let i=0;i<=9;i++){const k=i/9;circle(a+(c-a)*k,y+(z-y)*k+Math.sin(k*3.14)*18,3.2,i%2?"#fff3c4":"#dff3ff","tw").style.animationDelay=i*.12+"s"}});
-  $("treeText").textContent="The most beautiful tree ever, Sam 💜";$("treeNext").hidden=false;
+  $("treeText").textContent="The most beautiful tree ever, Sam";$("treeNext").hidden=false;
  };
 }
 function render(){
  if(at>2)store("sam-at",at);
+ quiet=STEPS_LIST[at][0]==="busan"||STEPS_LIST[at][1]==="busan";
+ if(quiet){if(timer)play(false)}else{document.body.dataset.st="";if(wanted&&!timer&&!cover)play(true)}
  clearInterval(typing);clearTimeout(giftTimer);clearTimeout(waitTimer);
  const [id,arg]=STEPS_LIST[at],part=id==="intro"?arg:id;
  document.querySelectorAll(".scene").forEach(s=>s.hidden=s.id!==id);
@@ -389,11 +451,14 @@ function render(){
  if(id==="show"){$("stage").classList.remove("open");void $("stage").offsetWidth;setTimeout(()=>$("stage").classList.add("open"),100)}
  if(id==="tree")lights();
  if(id==="trip")gate();
+ if(id==="busan")bus("ticket");
+ if(id==="town")newDrive();
  if(id==="reminds"){$("why").hidden=false;$("whyText").hidden=true}
  if(cover){cover.pause();cover=null;if(wanted)play(true)}
  const it=id==="reminds"?DATA.things[arg]:null;
  $("play").hidden=!(it&&"song" in it);
- if(it&&"song" in it){$("play").disabled=!it.song;$("play").textContent=it.song?"▶ Play the song":"🎵 Song coming soon"}
+ if(it&&"song" in it){$("play").disabled=!it.song;$("play").textContent=it.song?"▶ Tap the picture to play":"🎵 Song coming soon";if(it.song)startSong("song.mp3")}
+ if(id==="fav")startSong("fav.mp3");
  if(id==="guest")newCall();
  if(id==="snowman"){newMan();$("manName").hidden=true;$("manName").value=read("sam-snow")||""}
  if(id==="sunrise")newSun();
@@ -430,9 +495,9 @@ $("no").onclick=()=>{
 $("gift").onclick=()=>{
  $("gift").disabled=true;$("gift").classList.add("shake");
  giftTimer=setTimeout(()=>{
-  $("gift").hidden=true;fill($("prize"),DATA.gift);$("prize").hidden=false;$("prize").className="zoom";
+  $("gift").hidden=true;fill($("prize"),DATA.gift);$("prize").hidden=true;$("prize").className="zoom";
   $("giftTitle").textContent=SAM?"Merry Christmas, "+DATA.name+"!":"Merry Christmas!";$("replay").hidden=false;
-  burst(160);burst(18,true);$("keepsake").hidden=false;setTimeout(nameStars,2500);
+  burst(160);burst(18,true);$("keepsake").hidden=false;$("askBox").hidden=false;setTimeout(nameStars,2500);
  },1600);
 };
 $("replay").onclick=()=>move(0);
@@ -442,7 +507,7 @@ addEventListener("pointerdown",e=>{
 });
 
 $("env").onclick=()=>{$("env").hidden=true;$("letter").hidden=false;burst(80);type()};
-document.addEventListener("click",e=>{if(e.target.matches("figure img")){if(e.target.closest("#thing")&&DATA.things[STEPS_LIST[at][1]].song){$("play").click();return}$("zoom").firstElementChild.src=e.target.src;$("zoom").hidden=false}});
+document.addEventListener("click",e=>{if(e.target.matches("figure img,.ticket,.full")){if(e.target.closest("#thing")&&DATA.things[STEPS_LIST[at][1]].song){$("play").click();return}$("zoom").firstElementChild.src=e.target.src;$("zoom").hidden=false}});
 $("zoom").onclick=()=>$("zoom").hidden=true;
 function butterfly(x,y){
  if(calm)return;const b=document.createElement("span");b.className="fly";b.textContent="🦋";b.setAttribute("aria-hidden","true");
@@ -467,7 +532,7 @@ let bites=0;
 $("bite").onclick=e=>{
  if(bites>=5)return;bites++;
  $("bite").style.transform=`scale(${1-bites*.1}) rotate(${bites%2?6:-6}deg)`;
- $("yum").textContent=["Yum! 😋","So good!","One more bite…","Almost done!","All gone! Feeling better? 💜"][bites-1];
+ $("yum").textContent=["Yum! 😋","So good!","One more bite…","Almost done!","All gone! Feeling better?"][bites-1];
  burst(20);
 };
 $("breakNext").onclick=next;
@@ -481,27 +546,20 @@ function gate(){
  clearTimeout(flight);cancelAnimationFrame(flight);$("tripTitle").textContent="Where do you want to spend Christmas?";
  $("pass1").hidden=$("cities").hidden=false;$("view").hidden=$("tripNext").hidden=true;
 }
-const P=(lon,lat)=>[(lon+15)*5.33,(62-lat)*6.4];
-const LAND=[
- [[-17,15],[-17,21],[-10,30],[-6,36],[3,37],[10,37],[11,33],[20,31],[20,33],[25,32],[32,31],[35,24],[39,15]],
- [[-9,37],[-9,43],[-2,43],[-5,48],[2,51],[8,54],[8,57],[11,55],[20,55],[24,58],[30,60],[46,62],[46,45],[38,46],[29,45],[28,41],[23,40],[22,37],[19,42],[13,45],[18,40],[16,38],[10,44],[3,43],[-1,37],[-6,36]],
- [[-5,50],[1,51],[2,53],[-2,56],[-2,58],[-6,58],[-5,54],[-3,53],[-5,52]],
- [[-10,52],[-6,52],[-6,55],[-10,54]],
- [[26,40],[27,37],[36,36],[34,28],[39,21],[43,15],[46,15],[46,41],[35,42]]];
-const CITY={Cairo:P(31.2,30),London:P(-.1,51.5),France:P(7.75,48.6)};
+// points on each map picture, in its own pixels: start, end, curve
+const ROUTES={London:{map:"map-england.jpg",name:"England",a:[1203,677],b:[672,198],c:[1010,250]},France:{map:"map-france.jpg",name:"France",a:[1027,537],b:[706,269],c:[900,300]}};
 function fly(city){
- $("pass1").hidden=$("cities").hidden=true;$("tripNext").hidden=true;$("view").hidden=false;cancelAnimationFrame(flight);
- const [ax,ay]=CITY.Cairo,[bx,by]=CITY[city],cx=(ax+bx)/2+45,cy=(ay+by)/2-55;
- const land=LAND.map(q=>`<path d="M${q.map(p=>P(...p).join(" ")).join("L")}Z"/>`).join("");
- const pin=(x,y,t)=>`<circle cx="${x}" cy="${y}" r="4" fill="#ffd166"/><text x="${x}" y="${y-9}" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">${t}</text>`;
- $("view").innerHTML=`<svg viewBox="0 0 320 300" role="img" aria-label="Flight from Egypt to ${city}"><rect width="320" height="300" fill="#1d2f6f"/><g fill="#8f7fd6" stroke="#dff3ff" stroke-width="1" stroke-linejoin="round">${land}</g><path id="trail" d="M${ax} ${ay}Q${cx} ${cy} ${bx} ${by}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 5"/>${pin(ax,ay+0,"Egypt")}${pin(bx,by,city)}<text id="jet" font-size="28" text-anchor="middle" dominant-baseline="middle" fill="#fff">✈</text></svg>`;
- const path=$("trail"),len=path.getTotalLength(),jet=$("jet"),dur=calm?100:6500;let t0;
+ $("pass1").hidden=$("cities").hidden=true;$("tripNext").hidden=true;$("view").hidden=false;cancelAnimationFrame(flight);clearTimeout(flight);
+ const r=ROUTES[city],d=`M${r.a}Q${r.c} ${r.b}`;
+ $("view").innerHTML=`<svg class="map" viewBox="0 0 1672 941" role="img" aria-label="Flight from Egypt to ${r.name}"><image href="${r.map}" width="1672" height="941"/><mask id="trailm"><path id="trailm2" d="${d}" fill="none" stroke="#fff" stroke-width="40"/></mask><path id="trail" d="${d}" fill="none" stroke="#ffd97a" stroke-width="9" stroke-linecap="round" stroke-dasharray="26 22" mask="url(#trailm)"/><g id="jet"><circle r="44" fill="#ffd97a" opacity=".22"/><path d="M46 0 30-6H10L-14-46h-12l12 40h-24l-12-14h-9l7 20-7 20h9l12-14h24l-12 40h12L10 6h20Z" fill="#fff3d0" stroke="#7a5a1e" stroke-width="3"/></g></svg>`;
+ const path=$("trail"),len=path.getTotalLength(),jet=$("jet"),cover2=$("trailm2"),dur=calm?100:7000;let t0;
+ cover2.style.strokeDasharray=len;cover2.style.strokeDashoffset=len;
  $("tripTitle").textContent="Taking off from Egypt… 🛫";
  (function frame(t){
-  t0=t0||t;const k=Math.min(1,(t-t0)/dur),e=k*k*(3-2*k),p=path.getPointAtLength(len*e),q=path.getPointAtLength(Math.min(len,len*e+2)),o=path.getPointAtLength(Math.max(0,len*e-2));
-  jet.setAttribute("transform",`translate(${p.x} ${p.y}) rotate(${Math.atan2(q.y-o.y,q.x-o.x)*180/Math.PI})`);
-  if(k>.35)$("tripTitle").textContent=k<.8?"Flying over the sea… ☁️":"Landing in "+city+"… 🛬";
-  if(k<1)flight=requestAnimationFrame(frame);else flight=setTimeout(()=>arrive(city),600);
+  t0=t0||t;const k=Math.max(0,Math.min(1,(t-t0)/dur)),e=k*k*(3-2*k),p=path.getPointAtLength(len*e),q=path.getPointAtLength(Math.min(len,len*e+4)),o=path.getPointAtLength(Math.max(0,len*e-4));
+  jet.setAttribute("transform",`translate(${p.x} ${p.y}) rotate(${Math.atan2(q.y-o.y,q.x-o.x)*180/Math.PI}) scale(${1+Math.sin(e*3.14)*.35})`);cover2.style.strokeDashoffset=len*(1-e);
+  if(k>.3)$("tripTitle").textContent=k<.8?"Flying over the sea… ☁️":"Landing in "+r.name+"… 🛬";
+  if(k<1)flight=requestAnimationFrame(frame);else flight=setTimeout(()=>arrive(city),1200);
  })(performance.now());
 }
 function arrive(city){
@@ -574,14 +632,179 @@ $("keepsake").onclick=()=>{
  if(DATA.london)$("photo2").style.backgroundImage=`url(${DATA.london})`;
  const nm=read("sam-snow");$("manTag").textContent=nm?"⛄ "+nm:"";$("card").hidden=false;burst(90);
 };
-$("cardClose").onclick=()=>$("card").hidden=true;
+$("cardClose").onclick=()=>$("card").hidden=true;$("askBox").hidden=true;
 $("why").onclick=()=>{$("why").hidden=true;const w=$("whyText");w.textContent=DATA.things[STEPS_LIST[at][1]].why;w.hidden=false;w.scrollIntoView({block:"nearest",behavior:"smooth"});burst(30)};
-$("play").onclick=()=>{
- if(cover){cover.pause();cover=null;if(wanted)play(true);$("play").textContent="▶ Play the song";return}
- play(false);cover=new Audio(DATA.things[STEPS_LIST[at][1]].song);cover.loop=true;cover.play().catch(()=>{});$("play").textContent="⏸ Pause";
-};
+const songEl=new Audio("song.mp3");songEl.loop=true;songEl.preload="auto";
+addEventListener("pointerdown",()=>{if(cover)return;songEl.muted=true;songEl.play().then(()=>{if(!cover)songEl.pause();songEl.muted=false}).catch(()=>{songEl.muted=false})},{once:true});
+function stopSong(){songEl.pause();cover=null;if(wanted)play(true);$("favPlay").textContent="▶ Play";$("play").textContent="▶ Tap the picture to play"}
+function startSong(src){
+ if(songEl.getAttribute("src")!==src)songEl.src=src;
+ cover=songEl;play(false);songEl.muted=false;songEl.currentTime=0;$("play").textContent="⏸ Pause";
+ $("favPlay").textContent="⏸ Pause";songEl.play().catch(e=>{if(e.name!=="AbortError")stopSong()});
+}
+$("play").onclick=()=>cover?stopSong():startSong("song.mp3");
+$("favPlay").onclick=()=>cover?stopSong():startSong("fav.mp3");
+$("favNext").onclick=next;
 $("manName").oninput=()=>{store("sam-snow",$("manName").value.trim())};
-const files=[DATA.guest,DATA.food,DATA.london,DATA.france,...DATA.sunrise,DATA.cat,DATA.gift.src,...DATA.things.map(p=>p.src),...DATA.photos.map(p=>p.src)].filter(Boolean);
+const STOPS=[["🪵","A fallen tree on the road… no turning back"],["🍳","The diner. Coffee is on the house"],["🚓","The sheriff station. All quiet tonight"],["⛪","The church, lit with candles"],["🏡","Colony House. Lights on, doors safe"],["🗼","The lighthouse. You made it to the end"]];
+let stopAt=0,driving;
+function newDrive(){
+ clearTimeout(driving);stopAt=0;$("townTitle").textContent="The road into town";$("stop").textContent="";
+ $("road").hidden=$("drive").hidden=false;$("drive").disabled=false;$("drive").textContent="Start the car";$("finalShot").hidden=$("townNext").hidden=true;
+}
+function fillArt(id,src,alt){if(!src)return;const i=new Image();i.src=src;i.alt=alt;$(id).className="";$(id).replaceChildren(i)}
+$("drive").onclick=()=>{
+ if(stopAt===STOPS.length){
+  $("road").hidden=$("drive").hidden=true;$("finalShot").hidden=false;$("townNext").hidden=false;$("townTitle").textContent="Look who was waiting";
+  fillArt("castBox",DATA.cast,"Everyone in town");fillArt("meArt",DATA.myDrawing,"A drawing of Sam");burst(120);return;
+ }
+ $("drive").disabled=true;$("road").classList.add("go");$("stop").textContent="";$("townTitle").textContent="Driving…";
+ driving=setTimeout(()=>{
+  const [icon,text]=STOPS[stopAt++];$("road").classList.remove("go");$("stop").textContent=icon;$("townTitle").textContent=text;
+  $("drive").disabled=false;$("drive").textContent=stopAt===STOPS.length?"See who is waiting":"Keep driving";
+ },calm?100:2200);
+};
+$("townNext").onclick=next;
+let busT=[];
+const later=(f,ms)=>busT.push(setTimeout(f,calm?Math.min(ms,200):ms));
+function noise(dur,freq,vol,delay=0){
+ if(!audio)return;const n=audio.currentTime+delay,buf=audio.createBuffer(1,audio.sampleRate*dur,audio.sampleRate),d=buf.getChannelData(0);
+ for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ const src=audio.createBufferSource(),f=audio.createBiquadFilter(),g=audio.createGain();src.buffer=buf;f.type="lowpass";f.frequency.value=freq;
+ g.gain.setValueAtTime(.001,n);g.gain.linearRampToValueAtTime(vol,n+Math.min(.08,dur/4));g.gain.exponentialRampToValueAtTime(.001,n+dur);src.connect(f).connect(g).connect(audio.destination);src.start(n);
+}
+let fx;
+function stopFx(){clearInterval(fx)}
+function chop(vol){clearInterval(fx);fx=setInterval(()=>{if($("busan").hidden)return stopFx();noise(.07,320,vol)},90)}
+function groan(vol){
+ if(!audio||$("busan").hidden)return stopFx();const n=audio.currentTime,d=.9+Math.random()*.9;
+ const o=audio.createOscillator(),l=audio.createOscillator(),lg=audio.createGain(),f=audio.createBiquadFilter(),g=audio.createGain();
+ o.type="sawtooth";o.frequency.setValueAtTime(70+Math.random()*60,n);o.frequency.linearRampToValueAtTime(48+Math.random()*30,n+d);
+ l.frequency.value=14+Math.random()*16;lg.gain.value=14;l.connect(lg).connect(o.frequency);f.type="bandpass";f.frequency.value=320+Math.random()*420;f.Q.value=3;
+ g.gain.setValueAtTime(.001,n);g.gain.linearRampToValueAtTime(vol,n+d*.3);g.gain.exponentialRampToValueAtTime(.001,n+d);
+ o.connect(f).connect(g).connect(audio.destination);o.start(n);l.start(n);o.stop(n+d);l.stop(n+d);noise(d*.7,900,vol*.15);
+}
+function view(title,html,btns){
+ $("busTitle").textContent=title;$("busView").innerHTML=html;
+ $("busBtns").replaceChildren(...btns.map(([t,f])=>{const b=document.createElement("button");b.className="btn";b.textContent=t;b.onclick=f;return b}));
+ scrollTo(0,0);
+}
+const photo=(src,alt)=>`<img class="full" src="${src}" alt="${alt}">`;
+function ride(label,then){
+ if(cover)stopSong();
+ document.body.dataset.st="";
+ view(label,'<div id="rail"><span>🚂🚃🚃🚃</span><i></i></div>',[]);
+ for(let i=0;i<14;i++)noise(.09,500,.25,i*.25+(i%2)*.04);
+ later(()=>bus(then),3800);
+}
+// a song for each station: put the file name here
+const SONGS={sea:"s-sea.mp3",demon:"s-demon.mp3",kim:"s-kim.mp3",dead:"s-dead.mp3"};
+const ROUTE=["sea","demon","kim","dead"];
+let leg=0,shotY=50;
+const BUS={
+ticket(){leg=0;view("A trip to Busan",'<img class="ticket" src="ticket.jpg" alt="Train ticket to Busan for Sam">',[["Get on the train 🚆",()=>bus("platform")]]);burst(40)},
+platform(){document.body.dataset.st="";view("Ready to start the trip",photo("trainout.jpg","The train waiting at the platform"),[["Enter the train",()=>bus("car")]])},
+car(){document.body.dataset.st="";view(leg?"Back on the train":"Welcome aboard, Sam",photo("traincar.jpg","Inside the train"),[["Next station",()=>{const to=ROUTE[leg++];ride(to?"Station "+leg+" is coming…":"Next stop: Busan…",to||"final")}]])},
+sea(){document.body.dataset.st="sea";view("Station 1 · Drowning Love",photo("station1.jpg","A rainy station by the sea"),[["Do you want to discover around?",()=>bus("walk")]]);noise(3,600,.12)},
+walk(){view("A walk by the sea",photo("walk.jpg","A walkway beside the sea"),[["Continue",()=>bus("run")]]);noise(4,700,.15)},
+run(){
+ view("The sea is right there",'<div id="beach"><img src="beach.jpg" alt="The sea from the shore"><span></span></div><p class="hint">Hold the button to run</p>',[["🏃‍♀️ Hold to run",()=>{}]]);
+ const box=$("beach"),img=box.querySelector("img"),btn=$("busBtns").firstChild;btn.id="runBtn";
+ let held=false,done=0,last=0,stepT=0,foot=0,raf=0;
+ const loop=t=>{
+  if(!img.isConnected)return;const dt=Math.min(50,t-(last||t));last=t;
+  if(held){
+   done=Math.min(1,done+dt/(calm?600:6000));stepT+=dt;const pace=360-done*130;
+   if(stepT>pace){stepT=0;foot^=1;noise(.13,900,.35);noise(.35,3000,.04);if(navigator.vibrate)navigator.vibrate(25);if(foot)noise(1,500+done*500,.04+done*.14)}
+   const bob=calm?0:Math.abs(Math.sin(stepT/pace*Math.PI)),side=(foot?1:-1)*bob*5;
+   img.style.transform=`translate(${side}px,${-bob*13}px) scale(${1.03+done*.32}) rotate(${side*.06}deg)`;box.style.setProperty("--rush",done<1?.8:0);
+  }else box.style.setProperty("--rush",0);
+  if(done<1)raf=requestAnimationFrame(loop);else arrive();
+ };
+ const arrive=()=>{
+  img.style.transition="transform 2.4s ease-out";img.style.transform="none";box.style.setProperty("--rush",0);$("busBtns").replaceChildren();
+  $("busTitle").textContent="You made it";$("busView").querySelector(".hint").textContent="Just listen to the waves…";noise(4,700,.3);
+  later(()=>{$("busView").querySelector(".hint").textContent="";view2([["📷 Take the photo",()=>bus("cam")]])},3200);
+ };
+ const down=e=>{e.preventDefault();if(held||done>=1)return;held=true;last=0;$("busTitle").textContent="Run, Sam!";cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)};
+ const up=()=>{held=false;if(done<1)$("busTitle").textContent="Keep holding…"};
+ btn.addEventListener("pointerdown",down);["pointerup","pointercancel","pointerleave"].forEach(n=>btn.addEventListener(n,up));
+ btn.addEventListener("contextmenu",e=>e.preventDefault());btn.onkeydown=e=>{if(e.key===" "||e.key==="Enter")down(e)};btn.onkeyup=up;
+ noise(3,500,.08);
+},
+cam(){
+ shotY=50;
+ view("Your camera",'<div id="finder"><img src="beach.jpg" alt="Camera view"><div id="frame"><b></b></div></div><p class="hint">Drag the frame, then press the button</p>',[["⚪ Take it",()=>{
+  noise(.07,6000,.5);noise(.09,2500,.5,.12);const f=document.createElement("div");f.id="flash";document.body.append(f);setTimeout(()=>f.remove(),900);later(()=>bus("memo"),650);
+ }]]);
+ const box=$("finder"),frame=$("frame");
+ const place=e=>{const r=box.getBoundingClientRect(),h=frame.offsetHeight,y=Math.max(0,Math.min(r.height-h,e.clientY-r.top-h/2));frame.style.top=y+"px";shotY=r.height>h?y/(r.height-h)*100:50};
+ box.addEventListener("pointerdown",e=>{box.setPointerCapture(e.pointerId);place(e);box.onpointermove=place});box.addEventListener("pointerup",()=>box.onpointermove=null);
+},
+memo(){
+ view("Your memory",`<div id="album"><figure id="polaroid"><div><img class="full" src="beach.jpg" alt="Your photo of the sea" style="object-position:50% ${shotY}%"></div><figcaption>31 - 12</figcaption></figure><p id="note" dir="rtl" lang="ar">ااااا قولتيلي إنك نفسك تجري على البحر يوم 31 وتصوري وتعملي ذكرى. أنا حقيقي معرفش إنتي عملتي كدا ولا لا، بس فكرت إني ممكن أضيف حاجة زي ده. هي مستحيل تحسسك بنفس الشعور، بس يعني لقيتها حاجة بتحبيها وعاوزة تجربيها، فقررت أعملها، وسوري معرفتش أخليها زي الحقيقية 🙏🏻</p></div>`,[["Now, the night sky",()=>bus("fire")]]);
+ noise(5,600,.12);burst(30);
+},
+fire(){view("The night sky is waiting",'<div id="fw"><img src="fireworks.jpg" alt="Fireworks over the sea"><span></span><canvas></canvas></div>',[["Fire the fireworks 🎆",launch]])},
+demon(){document.body.dataset.st="demon";view("Station 2 · My Demon",photo("station2.jpg","A dark station with candles")+'<p class="hint">❓ There is something weird on the table</p>',[["See it",()=>bus("pact")]])},
+pact(){view("The demon wants to make a deal with you",'<div id="pact"><img src="pact.jpg" alt="The contract"></div><p class="hint">Do you want to sign?</p>',[["Yes",sign],["No",e=>{const b=e.currentTarget;b.style.transform=`translate(${(Math.random()-.5)*12}rem,${(Math.random()-.7)*9}rem) scale(.85)`}]])},
+kim(){document.body.dataset.st="kim";view("Station 3 · What’s Wrong with Secretary Kim",photo("station3.jpg","A pink and gold station")+'<p class="hint" dir="rtl" lang="ar">حقيقي حقيقي حقيقي عصرت دماغي ملقتش أفكار للمحطة دي سوري 🙏🏻</p>',[["Return to the train",()=>bus("car")]]);burst(40)},
+dead(){document.body.dataset.st="dead";view("Station 4 · All of Us Are Dead",photo("station4.jpg","A dark station in front of a high school")+'<p class="hint">Do you want to discover the school?</p>',[["Discover",()=>bus("school")]])},
+school(){
+ view("Hyosan High School",'<img class="full tall" src="school.jpg" alt="A wrecked school hallway"><p class="hint" id="sound" hidden>Do you hear that sound?</p>',[]);
+ groan(.2);later(()=>groan(.3),1400);later(()=>groan(.45),2600);
+ later(()=>{$("sound").hidden=false;groan(.5);view2([["Let’s escape to the rooftop",()=>bus("roof")]])},3400);
+ fx=setInterval(()=>groan(.2+Math.random()*.25),2100);
+},
+roof(){view("Help is here!",photo("roof.jpg","A helicopter above the rooftop with a red flare"),[["Ride the helicopter 🚁",()=>bus("ride")]]);chop(.22);noise(5,1500,.14)},
+ride(){view("Hold on tight…",photo("heli.jpg","The school seen from the helicopter"),[]);chop(.4);
+ later(()=>{$("busTitle").textContent="You made it out, Sam";view2([["Fly to Busan",()=>bus("final")]])},4500)},
+final(){document.body.dataset.st="night";view("You arrived in Busan!",'<div class="big">🌙</div><p class="hint">This is the final station</p>',[["Wake up",()=>bus("dream")]])},
+dream(){
+ document.body.dataset.st="";view("It was a dream…",'<div id="lids" aria-hidden="true"><i></i><i></i></div><div class="big">🛏️</div><p class="hint" id="ready" hidden>We must get ready for Christmas!</p>',[]);
+ later(()=>{$("ready").hidden=false;burst(120);view2([["Let’s get ready 🎄",next]])},4200);
+}
+};
+function bus(k){
+ busT.forEach(clearTimeout);busT=[];
+ const stay={school:"dead",roof:"dead",ride:"dead",walk:"sea",run:"sea",cam:"sea",memo:"sea",fire:"sea",pact:"demon"}[k]||k;
+ if(cover&&cover.dataset.st!==stay)stopSong();
+ stopFx();
+ songEl.volume=k==="dead"||["school","roof","ride"].includes(k)?.55:1;
+ BUS[k]();
+ if(SONGS[k]){startSong(SONGS[k]);songEl.dataset.st=k}
+}
+function sign(){
+ $("busBtns").replaceChildren();$("busTitle").textContent="Signing…";
+ $("pact").innerHTML='<img src="pact-blank.jpg" alt=""><img class="ink" src="pact2.jpg" alt="The signed contract, with Sam’s name">';
+ $("busView").querySelector(".hint").textContent="";noise(1.2,250,.3);
+ for(let i=0;i<8;i++)noise(.2,2500,.05,2+i*.3);
+ later(()=>{
+  $("busTitle").textContent="The bond is sealed";burst(70);
+  $("busView").querySelector(".hint").innerHTML='<span dir="rtl" lang="ar">مش عارف طلعت زي عقد الجواز ليه والله مكنش قصدي، شكلها في دماغي كان أحسن بكتير، ده غير إني بقيت شيطان سبحان الله 🙏🏻🙏🏻</span>';
+  view2([["Return to the train",()=>bus("car")]]);
+ },5200);
+}
+function view2(btns){$("busBtns").replaceChildren(...btns.map(([t,f])=>{const b=document.createElement("button");b.className="btn";b.textContent=t;b.onclick=f;return b}))}
+function launch(){
+ $("busBtns").replaceChildren();$("busTitle").textContent="Look up…";
+ const box=$("fw"),c=box.querySelector("canvas"),g=c.getContext("2d"),W=c.width=box.clientWidth*2,H=c.height=box.clientHeight*2;
+ const cols=["#ffe2a8","#ff8fc7","#9ad8ff","#ffffff","#c9a6ff"];let rockets=[],sparks=[],frameNo=0;
+ const total=calm?20:420;
+ (function draw(){
+  if(!c.isConnected)return;
+  g.globalCompositeOperation="destination-out";g.fillStyle="rgba(0,0,0,.18)";g.fillRect(0,0,W,H);g.globalCompositeOperation="lighter";
+  if(frameNo<total-110&&frameNo%26===0){rockets.push({x:W*(.25+Math.random()*.5),y:H*.64,ty:H*(.1+Math.random()*.28),c:cols[Math.floor(Math.random()*5)]});noise(.5,1800,.06)}
+  rockets=rockets.filter(r=>{r.y-=H*.012;g.fillStyle="#ffe9c0";g.fillRect(r.x,r.y,4,14);if(r.y>r.ty)return true;
+   noise(1.1,380,.5);for(let i=0;i<110;i++){const an=Math.random()*6.283,v=Math.pow(Math.random(),.35)*W*.011;sparks.push({x:r.x,y:r.y,vx:Math.cos(an)*v,vy:Math.sin(an)*v,life:1,c:i%6?r.c:"#fff"})}return false});
+  sparks=sparks.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vx*=.955;p.vy=p.vy*.955+H*.00022;p.life-=.013;g.globalAlpha=Math.max(0,p.life)*(p.life<.4&&Math.random()<.4?.2:1);g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,3.2,0,7);g.fill();return p.life>0});
+  g.globalAlpha=1;
+  if(frameNo===total-90){box.classList.add("done");$("busTitle").textContent="All of them, for you"}
+  if(++frameNo<total)requestAnimationFrame(draw);else view2([["Return to the train",()=>bus("car")]]);
+ })();
+}
+$("skipTrip").onclick=()=>{busT.forEach(clearTimeout);stopFx();if(cover)stopSong();next()};
+const files=["boarding.jpg","map-england.jpg","map-france.jpg","station4.jpg","school.jpg","roof.jpg","heli.jpg","beach.jpg","ticket.jpg","trainout.jpg","traincar.jpg","station3.jpg","station1.jpg","walk.jpg","fireworks.jpg",DATA.cast,DATA.myDrawing,DATA.guest,DATA.food,DATA.london,DATA.france,...DATA.sunrise,DATA.cat,DATA.gift.src,...DATA.things.map(p=>p.src),...DATA.photos.map(p=>p.src)].filter(Boolean);
 Promise.race([
  Promise.all(files.map(src=>new Promise(done=>{const i=new Image();i.onload=i.onerror=done;i.src=src}))),
  new Promise(done=>setTimeout(done,8000))
